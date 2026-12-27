@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLO · 데님 작업 가이드</title>
+<style>
+:root{color-scheme:dark;--blue:#74c1ff;--edge:#45464b;--chrome:#19191c;--top:42px;--bottom:24px;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;background:var(--chrome);color:#f4f5f7}
+*{box-sizing:border-box}body{margin:0;overflow:hidden}button,input,select{font:inherit;color:inherit;border:0;background:none}button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 8px;border-radius:5px;white-space:nowrap}button:hover{background:#ffffff16}button:disabled{opacity:.34;cursor:default}button:focus-visible,select:focus-visible{outline:2px solid var(--blue)}svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}input{outline:0;min-width:0;flex:1}input::placeholder{color:#a7a8ad}
+[hidden]{display:none!important}header,footer,.sub,.row,.tools,form,.bar,.tools div{display:flex;align-items:center}header{height:var(--top);padding:0 15px;gap:14px;font-size:13px;border-bottom:1px solid #111}.lights{width:12px;height:12px;background:#f56560;box-shadow:20px 0 #f6bc46,40px 0 #65c355;border-radius:50%;margin-right:44px}.spacer{flex:1}.sub{height:24px;background:#232325;font-size:12px;text-align:center;color:#ddd}.sub span:first-child{width:41.3%}.sub span:nth-child(2){width:35.1%}.sub span:last-child{flex:1}.sub span{border-right:1px solid #111}
+#project{background:#252529;padding:3px 8px;border-radius:4px;font-size:12px}#help{height:30px;font-weight:500;color:var(--blue);border:1px solid #416587;background:#1b2b39;gap:6px}#help:hover,#help[aria-expanded=true]{color:white;background:#22639b}#help svg{width:19px;height:19px}.rightTools{display:flex;gap:16px;align-items:center;color:#ddd}.appIcons{background:url(workspace.webp) 90.4% 1.28%/1690px auto;width:72px;height:28px}.sim{display:flex;gap:5px;align-items:center;font-size:12px;border-left:1px solid #39393d;padding-left:14px}
+#work{position:absolute;inset:calc(var(--top) + 24px) 0 var(--bottom);background:url(denim.webp) center/100% 100% no-repeat;overflow:hidden}
+#work.blank{background:url(workspace.webp) 50% 59%/101% 112% no-repeat}
+footer{position:absolute;bottom:0;width:100%;height:var(--bottom);font-size:11px;color:#b1b3b9;padding:0 12px;gap:9px}footer i{height:13px;width:1px;background:#555}footer strong{color:#ddd;font-weight:500}
+#menu{position:fixed;z-index:8;right:clamp(10px,235px,calc(98vw - 400px));top:calc(var(--top) - 2px);width:min(400px,96vw);max-height:calc(100dvh - var(--top) - 10px);overflow:auto;padding:15px 12px 10px;background:rgba(33,34,37,.98);border:1px solid #55565b;border-radius:10px;box-shadow:0 16px 45px #0006,0 2px 6px #0003}
+.row{justify-content:space-between;gap:6px;padding:0 5px 12px}.row strong{font-size:15px;font-weight:600}.row small{color:#a6a8b0}.small{font-size:12px;color:#acb0b7}.small button{font-size:11px;color:#c1c4cb;padding:3px 6px}form{background:#151619;border:1px solid #52545b;border-radius:6px;gap:8px;padding:4px 4px 4px 10px}form:focus-within{border-color:var(--blue);box-shadow:0 0 0 1px #60adf52e}form>svg{color:#b1b5bb}form button{height:30px;background:#71b9f6;color:#071c2a;font-size:13px;font-weight:600;padding:0 11px}form button:hover{background:#94cfff}.group{margin-top:15px}.group .row{padding-bottom:5px}.item{height:39px;width:100%;justify-content:start;font-size:13px;gap:10px;text-align:left}.item:hover{background:#353f4c}.item span{overflow:hidden;text-overflow:ellipsis;flex:1}.item svg{color:#a7c8e4;width:16px}.item time{font-size:11px;color:#abb0b8;font-variant-numeric:tabular-nums}.item .film{width:27px;height:23px;background:#294966;display:grid;place-items:center;border-radius:4px;color:#91ceff;flex:none}.item .film svg{color:inherit}.hint{padding:9px 6px 2px;font-size:12px;color:#b4b9c1;white-space:normal}.credit{border-top:1px solid var(--edge);margin:10px 4px 0;padding:10px 0 2px;color:#aaacb3;font-size:11px;display:flex;justify-content:space-between}.credit b{color:#ddd;font-weight:550}
+#shade{position:fixed;inset:0;background:#090d1485;z-index:3}
+#player{position:fixed;z-index:4;top:50%;left:50%;transform:translate(-50%,-50%);background:#202124;box-shadow:0 25px 80px #0007,0 3px 12px #0004;border:1px solid #57595e;width:min(94vw,1060px,calc((100dvh - 224px)*1.541));border-radius:12px;overflow:hidden;min-width:min(94vw,430px);max-height:98dvh;display:flex;flex-direction:column}
+.bar{min-height:43px;padding:0 9px 0 15px;gap:8px;user-select:none}.bar b{font-weight:550;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar>svg{color:var(--blue)}.bar small{font-size:11px;color:#a6abb3}.icon{width:31px;height:30px;flex:none;padding:0}.bar .icon{color:#ddd}#close:hover{background:#b63b42;color:white}
+#player:not(:hover) #close:not(:focus){opacity:0}#close{transition:opacity .15s}
+video{display:block;width:100%;min-height:0;background:#080808;aspect-ratio:225/146;object-fit:contain;cursor:pointer;flex:1 1 auto}
+#captions{background:#101114;text-align:center;min-height:51px;display:grid;place-items:center;padding:5px 12px;font-size:clamp(14px,1.28vw,18px);line-height:1.42;word-break:keep-all;letter-spacing:-.025em;color:white}
+#rail{width:100%;margin:0;display:block;height:14px;appearance:none;background:linear-gradient(to right,var(--blue) var(--done,0%),#565a60 var(--done,0%)) center/100% 3px no-repeat;cursor:pointer;flex:none}#rail::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:#a6d6ff}#rail:focus-visible{outline:1px solid var(--blue)}.tools{padding:0 10px 6px;gap:3px;min-height:37px;font-size:12px}.tools time{font-size:11px;color:#c9ccd2;font-variant-numeric:tabular-nums;margin:0 5px}.tools select{border-radius:4px;padding:4px;max-width:36%;color:#e3e9f2;background:#303238;min-width:0;font-size:12px}#cc{font-weight:600;font-size:12px}#cc[aria-pressed=true]{color:var(--blue);box-shadow:inset 0 -2px var(--blue)}#more{margin:2px 12px 12px}#more .hint{padding:5px 0 0}#more form{font-size:13px}.msg{color:#f1c994}
+#player.mini{transform:none;width:min(390px,94vw,calc((100dvh - 145px)*1.54));min-width:0;top:auto;left:auto;right:16px;bottom:35px;box-shadow:0 8px 32px #0006;border-radius:9px}
+.mini .bar{min-height:32px;cursor:move;touch-action:none;gap:4px;padding:0 5px 0 10px}.mini .bar b{font-size:12px}.mini .bar small,.mini #more,.mini .wide,.mini #steps{display:none}.mini #captions{font-size:13px;min-height:46px;padding:4px 10px}.mini .tools{padding:0 5px 3px;min-height:30px}.mini .icon{width:27px;height:26px}.mini .tools svg{width:16px}.mini video{cursor:zoom-in}.mini .bar>svg{width:14px}
+@media(hover:none){#player:not(:hover) #close:not(:focus){opacity:1}}
+@media(max-width:800px){#menu{right:2vw}.rightTools,.bar small{display:none}#work{background-size:auto 100%;background-position:25% center}.tools{gap:0}.tools .icon{width:28px}.tools select{max-width:31%}.sub{font-size:10px}#player.mini{right:3vw}#captions{font-size:14px}header{padding:0 9px;gap:6px}.lights{transform:scale(.8);margin-right:34px}}
+@media(max-width:510px){.tools time{font-size:10px;margin:0 2px}.tools{padding:0 4px 4px}.tools .icon{width:25px}#steps{max-width:27%;font-size:11px}.bar{gap:4px;padding:0 6px 0 10px}.bar b{font-size:12px}#more{margin:0 7px 8px}.sub span:last-child{font-size:9px}#player:not(.mini) #replay{display:none}footer span:last-child{display:none}}
+@media(max-height:530px){#player:not(.mini){width:min(96vw,670px)}#player:not(.mini) .bar{min-height:31px}#captions{min-height:32px;font-size:13px}#more{margin:0 8px 6px}#more form{padding:2px 3px}#more button{height:25px}}
+#tip{border-left:2px solid var(--blue);font-size:12px;color:#cfd5db;margin:0 0 9px;padding:1px 8px;word-break:keep-all}
+#entries{max-height:32dvh;overflow-y:auto}
+#player{width:min(94vw,1060px,calc((100dvh - 246px)*1.541))}
+@media(max-height:600px){#tip{display:none}#player:not(.mini){width:min(96vw,610px)}}
+@media(max-width:800px){#menu{right:2vw}}
+@media(min-height:601px) and (min-width:801px){
+#tip,#tip[hidden]{display:flex!important;align-items:center;height:35px}
+#tip[hidden]{visibility:visible;border-color:transparent}
+#tip[hidden]::before{content:"창 바깥을 클릭하면 작은 화면으로 계속 볼 수 있어요.";visibility:visible;color:#a4a8af}
+}
+#player:not(.mini) #captions{min-height:3.35em}
+#player.mini #captions{min-height:48px}
+@media(max-height:530px){#player:not(.mini) #captions{min-height:36px}}
+@font-face{font-family:Pretendard;src:url(../fonts/Pretendard-Regular.woff);font-display:swap}
+@font-face{font-family:Pretendard;src:url(../fonts/Pretendard-SemiBold.woff);font-weight:550 800;font-display:swap}
+#menu{right:min(215px,2vw + 185px);font-size:14px}
+.item{font-size:14px}
+@media(max-width:800px){#menu{right:2vw}}
+@media(max-width:580px){.mini .bar b{max-width:58vw}#player.mini{width:min(78vw,310px)}.mini #captions{font-size:13px;min-height:50px}#menu{max-height:calc(100dvh - 50px)}.item{white-space:normal;height:auto;min-height:38px;padding:6px 5px}#captions{word-break:normal}form{font-size:16px}#player .bar small{display:none}}
+@media(max-height:640px){#player:not(.mini){width:min(94vw,max(400px,calc((100dvh - 194px)*1.54)))}#tip{display:none!important}#player:not(.mini) #captions{min-height:42px;font-size:14px}#player .bar small{display:none}}
+@media(max-height:410px){#more{display:none}.bar{min-height:27px}#player:not(.mini){min-width:0;width:min(94vw,calc((100dvh - 138px)*1.54))}}
+#waiting{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);background:#15161aea;padding:12px 18px;border:1px solid #555;border-radius:8px;text-align:center;pointer-events:none}
+</style>
+<header><div class="lights"></div><select id="project" aria-label="프로젝트 전환"><option>Denim.zprj</option><option>Untitled.zprj</option></select><span class="spacer"></span>
+<button id="help" title="프로젝트 가이드 열기 (/)" aria-expanded="false" aria-controls="menu"><i data-i="help"></i>가이드</button>
+<div class="rightTools"><div class="appIcons"></div><div class="sim"><i data-i="sim"></i> SIMULATION ▾</div></div></header>
+<div class="sub"><span id="label">Denim.zprj</span><span>2D Pattern Window</span><span>Object Browser</span></div>
+<div id="work"></div>
+<footer><strong>CLO</strong><i></i>Independent Prototype<span class="spacer"></span><span>Voice by ElevenLabs</span></footer>
+<section id="menu" aria-label="작업 가이드" hidden>
+<div class="row"><strong>작업 가이드</strong><small id="filename"></small></div>
+<form id="ask"><i data-i="search"></i><input id="query" maxlength="300" required placeholder="데님 밑단 작업에 대해 질문하세요" aria-label="프로젝트 가이드 검색" autocomplete="off"><button title="검색"><i data-i="arrow"></i></button></form>
+<div id="notice" class="hint msg" role="status" hidden></div>
+<div id="logs" class="group" hidden><div class="row small"><span>이 프로젝트의 검색 기록</span><button id="clear">기록 지우기</button></div><div id="entries"></div></div>
+<div class="group"><div class="row small">추천 가이드</div><div id="topics"></div></div>
+<div class="credit"><span>한국어 음성 · Mr. K</span><b>Powered by ElevenLabs</b></div>
+</section>
+<div id="shade" hidden></div>
+<section id="player" role="dialog" aria-label="데님 밑단 영상 가이드" hidden>
+<div class="bar" id="drag"><i data-i="film"></i><b id="title">데님 밑단 올 풀림 만들기</b><span class="spacer"></span><small>Mr. K · 한국어</small>
+<button class="icon" id="mini" title="작은 창으로"></button><button class="icon" id="close" title="가이드 닫기"><i data-i="close"></i></button></div>
+<video id="video" data-file="CLO_KO.mp4" playsinline disablepictureinpicture preload="none" aria-label="데님 밑단 가이드 영상"></video><div id="waiting" role="status" hidden></div>
+<div id="captions" lang="ko"></div>
+<input type="range" id="rail" min="0" max="155.697" step="0.01" value="0" aria-label="영상 탐색">
+<div class="tools">
+<button class="icon" id="prev" title="이전 단계"><i data-i="prev"></i></button>
+<button class="icon" id="play" title="재생"></button>
+<button class="icon" id="next" title="다음 단계"><i data-i="next"></i></button>
+<button class="icon" id="replay" title="이 단계 다시 보기"><i data-i="repeat"></i></button>
+<time id="clock"></time><span class="spacer"></span>
+<select id="steps" aria-label="23개 단계에서 선택"></select>
+<button class="icon" id="sound" title="음소거"></button><button class="icon" id="cc" title="한국어 자막" aria-pressed="true">CC</button>
+</div>
+<div id="more"><div id="tip" hidden></div><form id="follow"><i data-i="search"></i><input required id="followQ" maxlength="300" placeholder="이 영상에서 다른 장면 찾기" aria-label="추가 질문" autocomplete="off"><button>장면 찾기</button></form><div class="hint msg" id="response" role="status" hidden></div></div>
+</section>
+<script>
+const {scenes,rules,cues}={"scenes": [{"id": 1, "start": 0.0, "end": 2.5152, "title": "완성 예시", "text": "데님 올 풀림을 만들어 볼게요."}, {"id": 2, "start": 2.5152, "end": 10.2121, "title": "밑단 선 선택", "text": "이 예제에는 밑단에 내부선이 미리 그려져 있어요. 2D 패턴 창에서 분리할 선을 모두 선택해 주세요."}, {"id": 3, "start": 10.2121, "end": 15.6061, "title": "패턴 분리", "text": "선택한 선 위에서 마우스 오른쪽 버튼을 누르고, Cut & Sew를 선택하세요."}, {"id": 4, "start": 15.6061, "end": 18.9091, "title": "분리 확인", "text": "아래에 좁은 띠 모양의 패턴이 생겼죠?"}, {"id": 5, "start": 18.9091, "end": 22.6061, "title": "원단 복사", "text": "바지 전체가 투명해졌다면 먼저 Opacity를 100으로 되돌리세요. 밑단 패턴을 분리한 뒤 원단을 복사하세요."}, {"id": 6, "start": 22.6061, "end": 25.1818, "title": "원단 할당", "text": "밑단에만 복사본을 적용하세요."}, {"id": 7, "start": 25.1818, "end": 29.2121, "title": "뒷면 불투명도", "text": "속성 창에서 뒷면 불투명도를 0으로 낮춰요."}, {"id": 8, "start": 29.2121, "end": 40.6061, "title": "앞뒤 설정 연결", "text": "앞면 불투명도를 0으로 설정해도 3D 창에 원단이 보이나요? 뒷면에서 앞면과 같은 재질을 사용하도록 체크해 주세요. 또는 뒷면 불투명도를 따로 0으로 설정하세요."}, {"id": 9, "start": 40.6061, "end": 47.4242, "title": "앞면 불투명도", "text": "본체와 다른 밑단 전용 원단을 선택하세요. 오른쪽 Property Editor에서 앞면을 선택하고 아래로 스크롤해 Opacity를 100에서 0으로 바꾸세요."}, {"id": 10, "start": 47.4242, "end": 52.4242, "title": "양면 확인", "text": "앞뒷면이 연결돼 있어 밑단 양쪽에 같은 설정이 적용돼요."}, {"id": 11, "start": 52.4242, "end": 58.7273, "title": "이미지 도구", "text": "프로그램 오른쪽 위에 있는 AI 버튼을 눌러 AI 이미지 제너레이터를 선택해 주세요."}, {"id": 12, "start": 58.7273, "end": 68.5152, "title": "참고 이미지", "text": "입력창 왼쪽 아래의 이미지 아이콘을 눌러 주세요. 원하는 올 풀림이 잘 보이는 데님 사진을 골라 열어 주세요."}, {"id": 13, "start": 68.5152, "end": 76.7273, "title": "프롬프트", "text": "사진에서 올이 풀린 가장자리만 가로로 길게 남기고, 배경은 투명하게 해 달라고 입력하세요."}, {"id": 14, "start": 76.7273, "end": 81.0, "title": "파일 준비", "text": "투명 배경의 PNG 파일을 준비하세요."}, {"id": 15, "start": 81.0, "end": 90.3939, "title": "그래픽 불러오기", "text": "준비한 이미지를 선택한 뒤, 2D 창에서 앞서 잘라 둔 밑단 패턴 중 이미지를 적용할 패턴 안쪽을 클릭하세요."}, {"id": 16, "start": 90.3939, "end": 92.4848, "title": "너비 지정", "text": "너비는 8인치로 할게요."}, {"id": 17, "start": 92.4848, "end": 99.0909, "title": "위치 맞추기", "text": "8인치는 이 예제의 값이에요. 작업 중인 밑단 폭에 맞춰 조절하세요."}, {"id": 18, "start": 99.0909, "end": 107.9697, "title": "경계 확인", "text": "밑단을 확대해 보세요. 이미지 위쪽은 원단 끝에 맞추고, 실밥은 아래로 내려오게 놓아요."}, {"id": 19, "start": 107.9697, "end": 118.4848, "title": "다른 패턴에 적용", "text": "다른 밑단에도 같은 그래픽을 배치해 주세요. 패턴마다 폭이 다를 수 있으니 양 끝을 확인하세요."}, {"id": 20, "start": 118.4848, "end": 129.4848, "title": "세부 조정", "text": "실밥이 한쪽으로 쏠렸다면 그래픽을 조금씩 옮겨 보세요. 양옆에 빈틈이 없는지도 확인해 주세요."}, {"id": 21, "start": 129.4848, "end": 139.4848, "title": "배치 오류 대응", "text": "그래픽을 옮기다가 경고가 뜨면 위치를 확인해 주세요. 패턴 안쪽을 클릭해서 다시 배치하면 돼요."}, {"id": 22, "start": 139.4848, "end": 146.1515, "title": "최종 정렬", "text": "마지막으로 원단과 실밥 사이에 틈이 없는지 확대해서 확인하세요."}, {"id": 23, "start": 146.1515, "end": 155.697, "title": "완성 확인", "text": "이제 밑단을 보세요. 바지 원단은 그대로 남고, 끝에만 실밥이 자연스럽게 드러나요."}], "rules": [[7, "backface backopacity reverseface backside"], [8, "sameasfront linkfront"], [15, "import addgraphic placegraphic loadimage insertimage"], [13, "transparentbackground backgroundtransparent prompt"], [9, "transparent transparency hidethehem hidehem invisible fabricopacity"], [5, "duplicatefabric copyfabric"], [6, "assignfabric separatefabric"], [3, "split cutandsew cutting cutthehem"], [2, "internalline selectline"], [21, "warning error misplaced"], [12, "reference"], [11, "generate imagegenerator"], [14, "saveimage preparefile"], [19, "otherleg otherpattern"], [17, "width size resize scale"], [18, "align position placement"], [23, "finalresult finished"], [1, "fray rawedge fringe denim startover beginning"], [13, "투명배경을만 배경을투명 배경투명 투명한배경"], [14, "투명png 투명배경png"], [8, "0으로했는데 0인데 안없어 안투명 비쳐 보여요왜 그래도보"], [5, "전체바지 전체가사라 통째로 본체도 바지도 전부투명 다투명 같이투명"], [21, "배치가안 그래픽이안"], [11, "이미지만들 ai이미지생성"], [15, "가져올 가져오 이미지를넣 이미지를적용 이미지를불러 그래픽넣 그래픽을넣"], [5, "바지전체 본체까지 바지까지 전체가투명 원단복사 별도원단"], [8, "계속보 아직보 그대로보 여전히보 안사라 사라지지 앞뒤 연결 같은재질 계속원단"], [7, "뒷면 뒤쪽"], [9, "opacity 불투명 투명하게 투명도 앞면 속성창 propertyeditor 오패시티 투명해 투명하 투명으로 투명처리 오파시티 밑단투명"], [21, "경고 오류 에러 안돼"], [3, "자르 잘라 분리 컷앤소우 cutandsew 잘라내 자를 잘라요 나누 컷앤쏘 cut&sew"], [2, "내부선 선선택 밑단선"], [4, "띠모양"], [6, "할당 원단선택 원단적용"], [10, "양면"], [12, "참고 참조 레퍼런스"], [13, "프롬프트 prompt 입력"], [15, "불러 가져오 이미지넣 이미지적용 그래픽추가 이미지삽입"], [14, "png 배경 저장"], [11, "ai 생성 제너레이터 이미지도구 이미지가없"], [16, "인치"], [17, "너비 크기 사이즈 폭"], [19, "다른패턴 반대쪽 다른밑단"], [20, "쏠 빈틈"], [22, "정렬 틈새"], [18, "경계 위치 배치 실밥"], [23, "결과 완성"], [15, "그래픽"], [1, "처음 올풀림 rawedge 올풀린 데님밑단 술장식 데님가이드"]], "cues": [[0.0, "데님 올 풀림을 만들어 볼게요."], [2.5152, "이 예제에는 밑단에 내부선이 미리 그려져 있어요."], [5.6352, "2D 패턴 창에서 분리할 선을 모두 선택해 주세요."], [10.2121, "선택한 선 위에서 마우스 오른쪽 버튼을 누르고,"], [13.2121, "Cut & Sew를 선택하세요."], [15.6061, "아래에 좁은 띠 모양의 패턴이 생겼죠?"], [18.9091, "바지 전체가 투명해지지 않도록 원단을 복사하세요."], [22.6061, "밑단에만 복사본을 적용하세요."], [25.1818, "속성 창에서 뒷면 불투명도를 0으로 낮춰요."], [29.2121, "앞면 불투명도를 0으로 설정해도 3D 창에 원단이 보이나요?"], [33.3821, "뒷면에서 앞면과 같은 재질을 사용하도록 체크해 주세요."], [37.1621, "또는 뒷면 불투명도를 따로 0으로 설정하세요."], [40.6061, "이제 앞면을 선택하고 아래로 내려가세요."], [43.1561, "Opacity를 100에서 0으로 바꿔 주세요."], [47.4242, "앞뒷면이 연결돼 있어 밑단 양쪽에 같은 설정이 적용돼요."], [52.4242, "프로그램 오른쪽 위에 있는 AI 버튼을 눌러"], [55.2742, "AI 이미지 제너레이터를 선택해 주세요."], [58.7273, "입력창 왼쪽 아래의 이미지 아이콘을 눌러 주세요."], [61.8273, "원하는 올 풀림이 잘 보이는 데님 사진을 골라 열어 주세요."], [68.5152, "사진에서 올이 풀린 가장자리만 가로로 길게 남기고,"], [71.9352, "배경은 투명하게 해 달라고 입력하세요."], [76.7273, "투명 배경의 PNG 파일을 준비하세요."], [81.0, "준비한 이미지를 선택한 뒤,"], [82.95, "2D 창에서 앞서 잘라 둔 밑단 패턴 중"], [86.9, "이미지를 적용할 패턴 안쪽을 클릭하세요."], [90.3939, "너비는 8인치로 할게요."], [92.4848, "8인치는 이 예제의 값이에요."], [94.2848, "작업 중인 밑단 폭에 맞춰 조절하세요."], [99.0909, "밑단을 확대해 보세요."], [100.6409, "이미지 위쪽은 원단 끝에 맞추고,"], [102.7709, "실밥은 아래로 내려오게 놓아요."], [107.9697, "다른 밑단에도 같은 그래픽을 배치해 주세요."], [110.9697, "패턴마다 폭이 다를 수 있으니 양 끝을 확인하세요."], [118.4848, "실밥이 한쪽으로 쏠렸다면 그래픽을 조금씩 옮겨 보세요."], [122.3148, "양옆에 빈틈이 없는지도 확인해 주세요."], [129.4848, "그래픽을 옮기다가 경고가 뜨면 위치를 확인해 주세요."], [133.4848, "패턴 안쪽을 클릭해서 다시 배치하면 돼요."], [139.4848, "마지막으로 원단과 실밥 사이에 틈이 없는지 확대해서 확인하세요."], [146.1515, "이제 밑단을 보세요."], [147.3515, "바지 원단은 그대로 남고, 끝에만 실밥이 자연스럽게 드러나요."]]};
+const $=id=>document.getElementById(id);
+const paths={
+ help:'M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12 M9 9a3 3 0 1 1 4.4 2.7Q12 12.4 12 14 M12 17h.01',
+ search:'M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15.2 15.2L21 21',
+ arrow:'M4 12h16m-7-7 7 7-7 7',sim:'M5 5l7 7 7-7M5 12l7 7 7-7',
+ film:'M2 5h20v14H2zM10 9l5 3-5 3z',close:'M6 6l12 12M6 18L18 6',
+ expand:'M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5',mini:'M2 4h20v16H2zM12 11h7v6h-7z',
+ prev:'M5 5v14M19 5L8 12l11 7z',next:'M19 5v14M5 5l11 7-11 7z',
+ repeat:'M4 10a8 8 0 1 1 2 8M4 4v6h6',play:'M6 4l13 8-13 8z',pause:'M8 5v14M16 5v14',
+ mute:'M3 9h4l5-4v14l-5-4H3zM16 10l5 5m-5 0 5-5',sound:'M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6M19 5q6 7 0 14',
+ history:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2'
+};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
+document.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i));
+const video=$('video'),player=$('player'),menu=$('menu'),project=$('project'),help=$('help');
+const pad=n=>String(n).padStart(2,'0'),time=t=>Math.floor(t/60)+':'+pad(Math.floor(t%60));
+let current=0,mini=false,serial=0,drag=null;
+const records={},key=()=>'cloguide:v1:'+project.value;
+function historyForProject(){
+ const k=key();if(!records[k]){
+ try{const a=JSON.parse(localStorage.getItem(k));if(Array.isArray(a))records[k]=a.filter(x=>typeof x?.q==='string'&&(!x.id||scenes[x.id-1]))}catch{}
+ records[k]??=[];
+ }return records[k];
+}
+function save(a){records[key()]=a;try{localStorage.setItem(key(),JSON.stringify(a))}catch{}render()}
+function remember(q,id){save([{q,id},...historyForProject().filter(x=>x.q!==q)])}
+function item(where,q,id,recent){
+ const b=document.createElement('button');b.className='item';
+ b.innerHTML=(recent?icon('history'):'<i class="film">'+icon('film')+'</i>')+'<span></span><time></time>';
+ b.querySelector('span').textContent=q;b.title=q;
+ b.querySelector('time').textContent=id?time(scenes[id-1].start):'다시 검색';
+ b.onclick=()=>{if(id){remember(q,id);openGuide(id,q)}else{$('query').value=q;$('query').select();message('notice','검색어를 바꾸거나 추천 가이드를 선택해 주세요.')}};
+ $(where).append(b);
+}
+function render(){
+ $('entries').replaceChildren();const items=historyForProject();
+ $('logs').hidden=!items.length;items.forEach(x=>item('entries',x.q,x.id,true));
+ $('filename').textContent=$('label').textContent=project.value;
+ $('work').classList.toggle('blank',!!project.selectedIndex);
+}
+for(const [q,id] of [['데님 밑단 올 풀림 만들기',1],['밑단만 투명하게 하려면 어떻게 해요?',9],['불투명도를 0으로 해도 원단이 계속 보여요',8],['올 풀림 그래픽 불러오기',15]])item('topics',q,id,false);
+function message(id,txt=''){$(id).textContent=txt;$(id).hidden=!txt}
+function panel(on){
+ menu.hidden=!on;help.setAttribute('aria-expanded',String(on));message('notice');
+ if(on){render();menu.scrollTop=0;$('entries').scrollTop=0;$('query').focus();$('query').select()}
+}
+help.onclick=()=>panel(menu.hidden);
+$('clear').onclick=()=>save([]);
+project.onchange=()=>{dismiss();$('query').value='';render()};
+document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!help.contains(e.target))panel(false)});
+function match(q){
+ const norm=s=>s.toLowerCase().replace(/\s/g,'');
+ q=norm(q);
+ if(/(계속보|아직보|그래도보|여전히보|안사라|0으로바꿨는데|0으로했는데|stillvisible|stillsee|stillshow|won.tdisappear|doesn.tdisappear)/.test(q))return 8;
+ if(/(전체|본체|whole|entire|bothlegs)/.test(q)&&/(사라|투명|transparent|disappear|invisible)/.test(q))return 5;
+ if(/(투명배경|transparentbackground|backgroundtransparent|png)/.test(q)&&/(불러|import|load|삽입|넣)/.test(q))return 15;
+ return scenes.find(s=>q.includes(norm(s.title)))?.id||rules.find(([n,w])=>w.split(' ').some(k=>q.includes(k)))?.[0]||0;
+}
+function search(input,status){
+ const q=$(input).value.trim();if(!q)return;
+ let id=match(q);
+ remember(q,id);
+ if(!id){if(input==='query')$('entries').scrollTop=0;message(status,'해당 장면을 찾지 못했어요. 패턴 분리, Opacity, 그래픽 불러오기 등을 검색해 보세요.');return}
+ openGuide(id,q);
+}
+$('ask').onsubmit=e=>{e.preventDefault();search('query','notice')};
+$('follow').onsubmit=e=>{e.preventDefault();search('followQ','response')};
+function size(small){
+ mini=small;player.classList.toggle('mini',small);$('shade').hidden=small||player.hidden;
+ player.style.cssText='';$('mini').innerHTML=icon(small?'expand':'mini');
+ $('mini').title=small?'큰 창으로':'작은 창으로';
+ $('mini').setAttribute('aria-label',$('mini').title);
+ $('drag').title=small?'드래그해서 이동':'';
+ help.inert=project.inert=!player.hidden&&!mini;
+}
+function openGuide(id,q){
+ panel(false);message('response');$('followQ').value=q;$('query').value='';
+ player.hidden=false;size(false);jump(id-1);$('play').focus({preventScroll:true});
+}
+function dismiss(){serial++;video.pause();player.hidden=true;size(false);panel(false);$('followQ').value=''}
+$('close').onclick=()=>{dismiss();help.focus()};
+$('mini').onclick=()=>size(!mini);
+$('shade').onclick=()=>size(true);
+function move(x,y){player.style.left=Math.min(Math.max(0,x),innerWidth-player.offsetWidth)+'px';player.style.top=Math.min(Math.max(0,y),innerHeight-player.offsetHeight)+'px';player.style.bottom=player.style.right='auto'}
+$('drag').onpointerdown=e=>{if(!mini||e.target.closest('button')||e.button!==0)return;drag=[e.clientX-player.offsetLeft,e.clientY-player.offsetTop];$('drag').setPointerCapture(e.pointerId)};
+$('drag').onpointermove=e=>{if(drag)move(e.clientX-drag[0],e.clientY-drag[1])};
+$('drag').onlostpointercapture=()=>drag=null;
+window.onresize=()=>{if(mini)move(player.offsetLeft,player.offsetTop)};
+function draw(t=video.currentTime){
+ current=Math.max(0,scenes.filter(s=>s.start<=t+.001).length-1);
+ $('steps').selectedIndex=current;
+ const hint={5:'바지 전체가 투명해졌다면 먼저 Opacity를 100으로 되돌리세요.',9:'밑단 패턴을 분리하고 본체와 다른 원단을 할당한 뒤, 오른쪽 Property Editor에서 조절하세요.',15:'Graphic (2D Pattern)으로 배경이 투명한 PNG 파일을 불러오세요.'}[current+1];
+ message('tip',hint||'');
+ $('title').textContent=(mini?'':'데님 밑단 올 풀림  ·  ')+pad(current+1)+'  '+scenes[current].title;
+ $('captions').textContent=cues.filter(c=>c[0]<=t+.001).pop()?.[1]||'';
+ $('prev').disabled=!current;$('next').disabled=current===22;
+ $('clock').textContent=time(t)+' / '+time(Number($('rail').max));
+ $('rail').value=t;$('rail').style.setProperty('--done',100*t/Number($('rail').max)+'%')
+}
+scenes.forEach(s=>$('steps').add(new Option(pad(s.id)+'  '+s.title,s.id)));
+// Static hosts can serve a whole MP4 even when the player requests a byte range.
+// Use a single local media URL so all chapter jumps work after the first download.
+let mediaRequest,ready=false,target=0;
+const korean=document.documentElement.lang==='ko';
+function prepare(){
+ if(!mediaRequest)mediaRequest=fetch(video.dataset.file).then(async res=>{
+   if(!res.ok)throw Error('media');
+   const blob=await res.blob();
+   if(!blob.size)throw Error('empty');
+   video.src=URL.createObjectURL(blob.slice(0,blob.size,'video/mp4'));
+   return new Promise((resolve,reject)=>{
+     video.onloadedmetadata=()=>{video.currentTime=target;ready=true;resolve()};
+     video.onerror=reject;
+     video.load();
+   });
+ }).catch(e=>{mediaRequest=null;throw e});
+ return mediaRequest;
+}
+async function run(){
+ const ticket=++serial;
+ message('response');
+ if(!ready){
+  message('waiting',korean?'가이드 영상 불러오는 중…':'Loading the walkthrough…');
+  try{await prepare()}catch{
+   if(ticket===serial)message('waiting',korean?'영상을 불러오지 못했어요. 재생을 눌러 다시 시도해 주세요.':'Unable to load the video. Press Play to retry.');
+   return;
+  }
+  if(ticket!==serial||player.hidden)return;
+ }
+ message('waiting');
+ video.play().catch(err=>{if(ticket===serial&&err.name!=='AbortError')message('response',video.error?'영상을 불러오지 못했습니다. 새로고침해 주세요.':'재생 버튼을 눌러 주세요.')})
+}
+function jump(i){target=scenes[i].start;if(ready)video.currentTime=target;draw(target);run()}
+function toggle(){if(video.paused)run();else video.pause()}
+function state(){const b=$('play');b.innerHTML=icon(video.paused?'play':'pause');b.title=video.paused?'재생':'일시정지';b.setAttribute('aria-label',b.title);$('sound').innerHTML=icon(video.muted?'mute':'sound');$('sound').title=video.muted?'소리 켜기':'음소거';$('sound').setAttribute('aria-label',$('sound').title)}
+video.onplaying=video.onpause=video.onplay=video.onvolumechange=state;
+video.ontimeupdate=video.onseeked=()=>{if(ready)draw()};
+video.onclick=()=>mini?size(false):toggle();
+$('play').onclick=toggle;$('prev').onclick=()=>jump(current-1);$('next').onclick=()=>jump(current+1);$('replay').onclick=()=>jump(current);
+$('steps').onchange=e=>jump(e.target.selectedIndex);
+$('rail').oninput=e=>{target=Number(e.target.value);if(ready)video.currentTime=target;draw(target)};
+$('sound').onclick=()=>video.muted=!video.muted;
+$('cc').onclick=()=>{$('captions').hidden=!$('captions').hidden;$('cc').setAttribute('aria-pressed',String(!$('captions').hidden))};
+document.addEventListener('keydown',e=>{
+ if(e.isComposing)return;
+ if(e.key==='Escape'){if(!menu.hidden){panel(false);help.focus()}else if(!player.hidden&&!mini)size(true);return}
+ if(e.target.matches('input,select,textarea'))return;
+ if(e.key==='/'){e.preventDefault();if(!player.hidden&&!mini)$('followQ').select();else panel(true)}
+ if(e.code==='Space'&&!player.hidden&&!e.target.closest('button')){e.preventDefault();toggle()}
+});
+for(const b of document.querySelectorAll('button[title]'))if(!b.textContent.trim())b.setAttribute('aria-label',b.title);
+render();size(false);draw();state();
+menu.hidden=false;help.setAttribute('aria-expanded','true');
+window.addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&e.data==='pause-guide'){serial++;video.pause();message('waiting')}});
+
+</script></html>
