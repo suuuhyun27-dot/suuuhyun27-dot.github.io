@@ -168,17 +168,17 @@ for(const kr of [false,true]){
   [pick('Service design','서비스 설계'),pick('From finding a venue to bringing audiences back','공연장 탐색부터 관객의 재방문까지'),
    pick('We organised the service around five decisions musicians face before, during and after a show.', '공연 전후와 당일에 뮤지션이 내려야 하는 결정을 중심으로 서비스를 다섯 단계로 설계했습니다.'),
    {rows:pick([
-    ['01 Discover','Compare venues that match the needs of the show.'],
-    ['02 Pre-plan','Use an AI readiness check to spot gaps in the plan before show day.'],
-    ['03 Promote','Review the turnout forecast to decide whether to step up promotion.'],
-    ['04 Operate','Manage the guest list and coordinate with venue staff on the day.'],
-    ['05 Retain','Review post-show insights to plan how to bring the audience back.']
+    ['Discover','Compare venues that match the needs of the show.'],
+    ['Pre-plan','Use an AI readiness check to spot gaps in the plan before show day.'],
+    ['Promote','Review the turnout forecast to decide whether to step up promotion.'],
+    ['Operate','Manage the guest list and coordinate with venue staff on the day.'],
+    ['Retain','Review post-show insights to plan how to bring the audience back.']
    ],[
-    ['01 공연장 탐색','공연 조건에 맞춰 추천받은 장소를 비교합니다.'],
-    ['02 사전 준비','AI로 준비 상태를 점검하고 공연 전에 보완할 사항을 확인합니다.'],
-    ['03 홍보','예상 관객 수를 바탕으로 홍보를 더 진행할지 결정합니다.'],
-    ['04 현장 운영','공연 당일 초대 명단을 관리하고 공연장 담당자와 진행 상황을 조율합니다.'],
-    ['05 관객 유지','공연 결과를 분석해 관객이 다음 공연에도 찾아오도록 유도할 방법을 정합니다.']
+    ['공연장 탐색','공연 조건에 맞춰 추천받은 장소를 비교합니다.'],
+    ['사전 준비','AI로 준비 상태를 점검하고 공연 전에 보완할 사항을 확인합니다.'],
+    ['홍보','예상 관객 수를 바탕으로 홍보를 더 진행할지 결정합니다.'],
+    ['현장 운영','공연 당일 초대 명단을 관리하고 공연장 담당자와 진행 상황을 조율합니다.'],
+    ['관객 유지','공연 결과를 분석해 관객이 다음 공연에도 찾아오도록 유도할 방법을 정합니다.']
    ])}],
   [aiRole[0],pick('When should AI hand control back?','AI가 기획자에게 결정을 넘겨야 할 때'),
    pick('I was responsible for customer success and retention. I looked at what would help musicians return to Capacity to organise their next show.', '고객 성공과 재이용 전략을 맡아 뮤지션이 다음 공연을 기획할 때도 Capacity를 찾게 하려면 어떤 지원이 필요한지 살펴봤습니다.'),aiRole[2]],
@@ -234,18 +234,11 @@ const profile=()=>`${intro(t('About me','김수현입니다'),t('I’m Soo-hyun 
 <section class="bio"><h2>${t('Core capabilities','핵심 역량')}</h2><div class="skills">${t([['Transformation','Client discovery, process analysis and software adoption'],['Project delivery','Jira scheduling, team handovers and feature prioritisation'],['Service design','Stakeholder interviews, service blueprints and prototype testing']],[['디지털 전환','고객 요구 파악, 업무 프로세스 분석, 소프트웨어 도입 지원'],['프로젝트 관리','Jira 일정 관리, 직군 간 업무 인계, 기능 우선순위 조율'],['서비스 디자인','이해관계자 인터뷰, 서비스 블루프린트, 프로토타입 검증']]).map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></section>`
 const card=p=>`<a class="card" href="${href(p.id)}">${picture(p)}<div><h3>${p.title}</h3><p class="tags">${p.role} · ${p.time}</p></div><p class="desc">${p.desc}</p></a>`
 let view='grid'
-const workTags={
- elevenlabs:['AI Transformation','API','Customer Experience'],
- hazzys:['Digital Transformation','Change Management'],
- creator:['Project Management','UX Research'],
- ealing:['Service Design','User Research','Public Service'],
- capacity:['AI-driven Management Platform','Startup Business Strategy']
-}
 const home=()=>`<section class="editor-intro">
 <div class="studio"><img src="img/soo-hyun.webp" alt="${t('Soo-hyun Kim at the 2026 Service Design MA show','2026 서비스 디자인 석사 전시 현장의 김수현')}"></div>
 <h1>${t('I’m Soo-hyun Kim, a project manager and service designer.<br>I help teams bring new technology into their everyday work.','프로젝트 매니저이자 서비스 디자이너인 김수현입니다.<br>팀이 새로운 기술을 일상 업무에 활용할 수 있도록 돕습니다.')}</h1>
-<button id="explore">${t('Explore selected projects','주요 프로젝트 보기')} &nbsp;↓</button></section>
-<section class="editor-grid" id="cases" aria-label="${t('Selected projects','주요 프로젝트')}">${[...cases].sort((a,b)=>['elevenlabs','hazzys','capacity','creator','ealing'].indexOf(a.id)-['elevenlabs','hazzys','capacity','creator','ealing'].indexOf(b.id)).map(p=>`<a class="editor-card" href="${href(p.id)}">${picture(p)}<div class="work-info"><div class="work-tags">${(workTags[p.id]||[]).join(', ')}</div><h2>${p.title}${p.id==='ealing' ? ' x Ealing Council' : ''}</h2></div></a>`).join('')}</section>`
+</section>
+<section class="editor-grid" id="cases" aria-label="${t('Selected projects','주요 프로젝트')}">${[...cases].sort((a,b)=>['elevenlabs','hazzys','capacity','creator','ealing'].indexOf(a.id)-['elevenlabs','hazzys','capacity','creator','ealing'].indexOf(b.id)).map(p=>`<a class="editor-card" href="${href(p.id)}">${picture(p)}<h2>${p.title}${p.id==='ealing' ? ' x Ealing Council' : ''} <span aria-hidden="true">↗</span></h2></a>`).join('')}</section>`
 const collections = [
  [
   ['img/hood.png','BTheHood group portrait','BTheHood 단체 이미지'],
@@ -468,8 +461,6 @@ function render(){
   back.onclick=()=>setExpanded(false)
   lab.addEventListener('keydown',e=>{if(e.key==='Escape'&&lab.classList.contains('expanded'))setExpanded(false)})
  }
- const explore=main.querySelector('#explore')
- if(explore)explore.onclick=()=>main.querySelector('#cases').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
  const demo=main.querySelector('.tablet-demo')
  if(demo){
    demo.muted=true
