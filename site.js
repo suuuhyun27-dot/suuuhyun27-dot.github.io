@@ -205,7 +205,6 @@ englishProjects.unshift({
  ['Discovery','What should I search for, and where can I learn how to make it?','When I supported B2B customers at CLO, users often asked how to use a feature. I would point them to the relevant section of CLO’s official manual or the exact moment in an official YouTube tutorial that showed the feature in action. I realised that even with helpful resources available, customers struggled to find the part they needed.','I chose a task customers often asked about — creating a frayed denim hem — for my first experiment. I configured a Korean technical support agent in ElevenAgents and tested its responses to follow-up questions based on actual customer enquiries.'],
  ['Interaction design','Keep the instructions beside the work','Two similar questions need different answers. “How do I hide the hem fabric?” opens the front opacity setting. “Why is it still visible?” shows how to check the back face.','Clicking outside the video shrinks it without interrupting the narration. The designer can move it away from the controls, follow along and reopen a question from the project history.'],
  ['Implementation','From a question to a timestamp','I used Python and the ElevenLabs Text to Speech API to generate 23 Korean clips with the Mr. K voice. I adjusted playback to 0.9× and held the last frame in three scenes so each instruction could finish. I then timed 40 caption cues to the narration.','I prototyped keyword search with FastAPI. This web demo runs the same matching rules in the browser and plays the recorded audio. The live ElevenAgents conversation was a separate test.'],
- ['Next test','Can a first-time user finish the hem?','I would compare voice-only guidance with the combined guide. I would track completion without help, time to finish and whether the designer accidentally hides the whole garment.']
  ]})
 koreanProjects.elevenlabs={title:'ElevenLabs와 통합된 소프트웨어 개발사 B2B 고객 서포트',alt:'CLO로 표현한 데님 밑단 올 풀림',tags:'음성 AI · 서비스 디자인',org:'개인 프로젝트',role:'AI 에이전트 디자인, 고객 경험 전환',time:'2026년 12월',
  summary:'디자이너가 CLO 작업 화면을 떠나지 않고, 놓친 단계만 찾아서 따라 할 수 있을까요?',
@@ -214,7 +213,6 @@ koreanProjects.elevenlabs={title:'ElevenLabs와 통합된 소프트웨어 개발
  ['문제 발견','만드는 방법은 어떤 검색어로, 어디서 찾아야 할까요?','CLO에서 B2B 고객을 지원할 때, 사용자가 기능 사용법을 문의하면 CLO 공식 매뉴얼의 해당 항목이나 공식 유튜브 튜토리얼에서 그 기능을 시연하는 정확한 장면을 찾아 안내했습니다. 이 과정에서 유용한 자료가 이미 있어도 고객은 자신에게 필요한 부분을 찾기 어려워한다는 점을 알게 됐습니다.','고객들이 자주 문의하는 데님 올 풀림 효과를 첫 실험 과제로 선정했습니다. ElevenAgents로 한국어 기술 지원 에이전트를 구성하고, 실제 고객 문의를 바탕으로 후속 질문에 대한 응답을 테스트했습니다.'],
  ['가이드 설계','설명을 들으며 작업하기','“밑단을 투명하게 하려면 어떻게 해요?”는 앞면의 불투명도 설정으로, “0으로 바꿨는데 원단이 계속 보여요”는 뒷면의 재질 설정으로 연결됩니다. 같은 기능에 관한 질문이라도 사용자가 어디에서 막혔는지에 따라 보여 줄 장면이 달라집니다.','영상 바깥을 누르면 설명은 계속되고 창만 작아집니다. 작은 창을 도구가 가려지지 않는 곳으로 옮기거나, 프로젝트별 검색 기록에서 이전 질문을 다시 열 수 있습니다.'],
  ['기술 구현','질문과 영상 시점을 연결하는 방법','Python과 ElevenLabs 음성 합성 API로 장면별 한국어 음성 23개를 만들었습니다. Mr. K의 목소리를 0.9배속으로 조절하고, 설명이 더 긴 세 장면은 마지막 화면을 늘렸습니다. 음성에 맞춰 자막도 40개 구간으로 나눴습니다.','FastAPI로 키워드 검색을 구현한 뒤, 웹 데모에서는 같은 규칙으로 브라우저가 재생 위치를 찾도록 했습니다. 음성은 미리 생성해 두었고, ElevenAgents와의 실시간 대화는 별도로 테스트했습니다.'],
- ['다음 실험','처음 쓰는 사람도 혼자 완성할 수 있을까?','음성만 들을 때와 화면과 자막을 함께 볼 때를 비교할 계획입니다. 도움 없이 마친 비율과 걸린 시간, 밑단을 조절하다 바지 전체를 투명하게 만드는 실수를 확인하려 합니다.']
  ]}
 const walkthrough=()=>`<figure class="clo-lab">
  <div class="lab-head"><div><h2>${t('Software guide demo with ElevenAgents','ElevenAgents를 활용한 소프트웨어 가이드 데모')}</h2>
@@ -227,18 +225,27 @@ const walkthrough=()=>`<figure class="clo-lab">
  </figure>`
 let language='en',cases=englishProjects,gallery=englishGallery
 const t=(en,ko)=>language==='ko'?ko:en
-const picture=p=>`<div class="picture ${p.id}"><img src="${p.image}" alt="${p.alt}"></div>`
+const picture=p=>p.id==='elevenlabs'?`<div class="picture elevenlabs agent-cover" role="img" aria-label="${t('ElevenAgents assistant generating a response over a CLO workspace','CLO 작업 화면 위에서 ElevenAgents 어시스턴트의 답변이 생성되는 모습')}"><div class="agent-cover-workspace" aria-hidden="true"></div><div class="agent-cover-chat"><video class="agent-cover-loop" src="media/elevenlabs-cover-loop.mp4?v=3" poster="img/elevenlabs-cover-poster.webp?v=3" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></div>`:`<div class="picture ${p.id}"><img src="${p.image}" alt="${p.alt}"></div>`
 const intro=(title,sub)=>`<div class="intro"><h1>${title}</h1><p>${sub}</p></div>`
 const profileLink=()=>`<div class="profileLink"><a class="textlink" href="${href('about')}">${t('About me','경력과 역량 보기')}</a></div>`
 const profile=()=>`${intro(t('About me','김수현입니다'),t('I’m Soo-hyun Kim, a project manager and service designer from Seoul.<br>Over seven years, I’ve moved from creating 3D samples to helping clients adopt software and coordinating teams building digital products.','패션, 소프트웨어, 디지털 플랫폼 분야에서 약 7년간 일해 온 프로젝트 매니저이자 서비스 디자이너입니다.'))}
 <section class="bio"><h2>${t('Core capabilities','핵심 역량')}</h2><div class="skills">${t([['Transformation','Client discovery, process analysis and software adoption'],['Project delivery','Jira scheduling, team handovers and feature prioritisation'],['Service design','Stakeholder interviews, service blueprints and prototype testing']],[['디지털 전환','고객 요구 파악, 업무 프로세스 분석, 소프트웨어 도입 지원'],['프로젝트 관리','Jira 일정 관리, 직군 간 업무 인계, 기능 우선순위 조율'],['서비스 디자인','이해관계자 인터뷰, 서비스 블루프린트, 프로토타입 검증']]).map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('')}</div></section>`
 const card=p=>`<a class="card" href="${href(p.id)}">${picture(p)}<div><h3>${p.title}</h3><p class="tags">${p.role} · ${p.time}</p></div><p class="desc">${p.desc}</p></a>`
 let view='grid'
+const workTags={
+ elevenlabs:['AI Transformation','API','Customer Experience'],
+ hazzys:['Digital Transformation','Change Management'],
+ creator:['Project Management','UX Research'],
+ ealing:['Service Design','User Research','Public Service'],
+ capacity:['AI-driven Management Platform','Startup Business Strategy']
+}
+const orderedProjects=()=>[...cases].sort((a,b)=>['elevenlabs','hazzys','capacity','creator','ealing'].indexOf(a.id)-['elevenlabs','hazzys','capacity','creator','ealing'].indexOf(b.id))
+const otherProjects=p=>`<section class="other-projects" aria-labelledby="other-projects-heading"><h2 id="other-projects-heading">${t('Other projects','다른 프로젝트')}</h2><div class="other-projects-grid">${orderedProjects().filter(q=>q.id!==p.id).map(q=>`<a class="related-project" href="${href(q.id)}">${picture(q)}<div class="work-info"><div class="work-tags">${(workTags[q.id]||[]).join(', ')}</div><h3>${q.title}${q.id==='ealing' ? ' x Ealing Council' : ''}</h3></div></a>`).join('')}</div></section>`
 const home=()=>`<section class="editor-intro">
 <div class="studio"><img src="img/soo-hyun.webp" alt="${t('Soo-hyun Kim at the 2026 Service Design MA show','2026 서비스 디자인 석사 전시 현장의 김수현')}"></div>
 <h1>${t('I’m Soo-hyun Kim, a project manager and service designer.<br>I help teams bring new technology into their everyday work.','프로젝트 매니저이자 서비스 디자이너인 김수현입니다.<br>팀이 새로운 기술을 일상 업무에 활용할 수 있도록 돕습니다.')}</h1>
-</section>
-<section class="editor-grid" id="cases" aria-label="${t('Selected projects','주요 프로젝트')}">${[...cases].sort((a,b)=>['elevenlabs','hazzys','capacity','creator','ealing'].indexOf(a.id)-['elevenlabs','hazzys','capacity','creator','ealing'].indexOf(b.id)).map(p=>`<a class="editor-card" href="${href(p.id)}">${picture(p)}<h2>${p.title}${p.id==='ealing' ? ' x Ealing Council' : ''} <span aria-hidden="true">↗</span></h2></a>`).join('')}</section>`
+<button id="explore">${t('Explore selected projects','주요 프로젝트 보기')} &nbsp;↓</button></section>
+<section class="editor-grid" id="cases" aria-label="${t('Selected projects','주요 프로젝트')}">${orderedProjects().map(p=>`<a class="editor-card" href="${href(p.id)}">${picture(p)}<div class="work-info"><div class="work-tags">${(workTags[p.id]||[]).join(', ')}</div><h2>${p.title}${p.id==='ealing' ? ' x Ealing Council' : ''}</h2></div></a>`).join('')}</section>`
 const collections = [
  [
   ['img/hood.png','BTheHood group portrait','BTheHood 단체 이미지'],
@@ -366,14 +373,58 @@ const lfQuotes=()=>`<section class="story lf-quotes"><h2>${t('Testimonials','고
 <figure><blockquote>“${t('The production lead time usually takes 60 days on average, but we managed to shorten it to just two days, dramatically saving time. And 3D visualisation lets us make reasonable decisions easily.','평균 60일 걸리던 생산 기간을 단 이틀로 줄여 시간을 크게 절약했습니다. 3D 시각화 덕분에 합리적인 결정을 내리기도 한결 수월해졌습니다.')}”</blockquote><figcaption>Jong-Wook Woo, ${t('Design Director, LF HAZZYS','LF 헤지스 디자인 디렉터')}</figcaption></figure>
 <div class="interview-still"><img loading="lazy" src="media/hazzys-interview.webp" width="2048" height="1174" alt="${t('LF Hazzys interview on choosing CLO','CLO를 선택한 이유를 설명하는 LF 헤지스 인터뷰 장면')}"></div>
 </div></section>`
-let tabletObserver
+const cxPlan=()=>{
+ const lanes=language==='ko'?[
+ ['지원 단계','문의 접수','사용법 안내','미해결 시 이관','후속 관리'],
+ ['고객 접점','웹 · 이메일 · 전화','공식 매뉴얼 링크','상담 이력','만족도 설문'],
+ ['고객 여정','Fray 위치 문의','안내 경로 확인','상담원 연결 요청','해결 확인 및 평가'],
+ ['상호작용 경계'],
+ ['고객 응대','AI의 사용 버전 확인','AI의 메뉴 경로 안내','상담원의 추가 진단','해결 안내 및 의견 요청'],
+ ['가시성 경계'],
+ ['내부 처리','채널별 문의 통합','버전별 문서 검색','대화 요약 및 담당자 배정','재문의 원인 검토'],
+ ['내부 협업 경계'],
+ ['지원 시스템','Zendesk 티켓 생성','지식 베이스 조회','상담 기록과 티켓 연동','기술 문서 보완']
+ ]:[
+ ['Stage','Intake','Guidance','Escalation if needed','Follow-up'],
+ ['Touchpoints','Web · email · phone','Manual link','Chat history','Feedback survey'],
+ ['Customer journey','Ask where to find Fray','Try the menu path','Request a specialist','Confirm resolution and rate support'],
+ ['Line of interaction'],
+ ['Frontstage','AI version check','AI menu guidance','Specialist diagnosis','Resolution and feedback request'],
+ ['Line of visibility'],
+ ['Backstage','Consolidate enquiries','Find version-specific guidance','Summarise and assign the case','Review repeat enquiries'],
+ ['Line of internal interaction'],
+ ['Support processes','Zendesk ticket creation','Knowledge base retrieval','Ticket and chat history sync','Manual updates']
+ ]
+ return `<section class="story cx-plan"><h2>${t('Scaling up','확장 가능성')}</h2><div><h3>${t('How could this fit into an existing support system?','기업의 기존 고객 지원 시스템에 어떻게 적용할 수 있을까?')}</h3>
+ <p>${t('I designed a workflow that brings web, email and phone enquiries into Zendesk. An AI agent would use the company’s technical documentation and support history to answer recurring questions. When a case needs human judgement, the support team would receive the conversation and the steps already tried, so the customer could pick up where they left off.','웹사이트와 이메일, 전화로 들어오는 문의를 Zendesk에서 통합 관리하는 흐름을 구상했습니다. AI 에이전트는 기업이 보유한 기술 문서와 고객 지원 이력을 활용해 반복적인 질문에 답합니다. 상담원의 판단이 필요할 때는 대화 내용과 이미 시도한 방법을 함께 전달해 고객이 같은 설명을 반복하지 않도록 합니다.')}</p></div>
+ <div class="cx-map"><h3>${t('Proposed CX service blueprint','CX 통합 서비스 블루프린트 제안')}</h3>
+ <div class="cx-scroll" tabindex="0" role="region" aria-label="${t('Support workflow','고객 지원 흐름')}"><div class="blueprint">${lanes.map(([name,...cells],j)=>`<div class="bp-row bp-${j}"><b>${name}</b>${cells.length?cells.map((v,k)=>`<div class="bp-node">${v}${[4,6,8].includes(j)?`<i aria-hidden="true" class="${[[0,2],[0,2,3],[0,2]][[4,6,8].indexOf(j)].includes(k)?'down':'up'}"></i>`:''}</div>`).join(''):'<span></span>'}</div>`).join('')}</div></div></div>
+ <div class="cx-measure"><h3>${t('How I would measure success','성과 측정 기준')}</h3><p>${t('I would compare similar enquiries before and after a pilot, tracking time to first substantive response, AI resolution rate, handoff rate and customer satisfaction. I would review reopened tickets to check whether customers who received an AI answer actually resolved their issue.','시범 도입 전후에 같은 유형의 문의를 비교해 첫 답변까지 걸린 시간, AI 자체 해결률, 상담원 이관률, 고객 만족도를 측정할 계획입니다. 자동 접수 알림은 첫 답변에서 제외하고, 다시 열린 티켓을 검토해 AI가 해결한 것으로 집계된 문제가 실제로 해결됐는지 확인합니다.')}</p></div></section>`
+}
+const kbTroubleshooting=()=>`<section class="story kb-story">
+ <h2>${t('Troubleshooting','트러블 슈팅')}</h2>
+ <div><h3>${t('Improving the agent with official documentation','공식 기술 문서로 에이전트 답변 개선하기')}</h3>
+ <p>${t('When I asked where to find the Fray tool, the initial agent suggested the Fur tool as an alternative and could not identify the exact menu location or supported version. I identified a gap in its knowledge base.','Fray 도구의 위치를 물었을 때 기존 에이전트는 Fur 도구를 대안으로 제시했지만, 정확한 메뉴 위치와 지원 버전은 확인하지 못했습니다. 지식 베이스에 필요한 기술 문서가 부족하다는 점을 발견했습니다.')}</p>
+ <p>${t('Direct URL ingestion from the CLO Help Center was blocked by its anti-bot protection. For the prototype, I saved the relevant manual locally, used Python to extract and clean its text and source URL, converted it to Markdown, and uploaded it to the ElevenLabs Knowledge Base.','CLO 공식 도움말 사이트의 봇 차단으로 URL을 직접 등록할 수 없었습니다. 프로토타입에서는 필요한 매뉴얼을 로컬에 저장한 뒤 Python으로 본문과 출처 URL을 추출·정리하고, Markdown으로 변환해 ElevenLabs Knowledge Base에 업로드했습니다.')}</p></div>
+ <div class="kb-evidence">
+  <div class="kb-comparison-copy"><h3>${t('Testing an alternative when a client’s existing assets can’t be used directly','고객의 기존 에셋으로 바로 사용하지 못하는 경우 대체 적용 방식 테스트')}</h3></div>
+  <figure class="kb-workflow">
+   <img loading="lazy" src="img/elevenlabs-kb-workflow.webp" width="1712" height="1462" alt="${t('Screenshot of blocked URL ingestion and a proposed workflow for official documentation, Zendesk API, Python processing, and ElevenLabs Knowledge Base','URL 등록 차단 화면과 공식 문서, Zendesk API, Python 전처리, ElevenLabs 지식 베이스의 확장 워크플로우')}">
+   <figcaption>${t('If URL import fails, the Zendesk API could retrieve documents once access is authorised. For this prototype, I converted locally saved HTML files to Markdown (.md).','URL 등록 오류 시 문서 수집 권한을 확보한 후 Zendesk API를 활용하는 확장안 예시입니다. 이번 프로토타입에서는 로컬에 저장한 HTML 파일을 Markdown(.md)으로 변환해 사용했습니다.')}</figcaption>
+  </figure>
+  <div class="kb-comparison-copy"><p>${t('After updating the Knowledge Base, I asked the same question again, “Where can I find the Fray tool?” I confirmed that the agent’s directions matched the official manual.','Knowledge Base 업데이트 후 “Where can I find the Fray tool?”이라는 동일한 질문을 다시 던져, 에이전트가 매뉴얼대로 정확히 안내하는 것을 확인했습니다.')}</p></div>
+  <figure class="kb-comparison">
+   <video class="kb-compare-video" width="1560" height="1120" src="media/elevenlabs-kb-before-after.mp4?v=2" poster="img/elevenlabs-kb-comparison.webp?v=2" controls muted playsinline preload="metadata" aria-label="${t('Recorded agent test before and after updating the knowledge base, played sequentially','Knowledge Base 업데이트 전후의 실제 테스트 영상, Before 다음 After 순차 재생')}"></video>
+  </figure>
+ </div>
+ </section>`
+let tabletObserver,kbObserver
 const detail=p=>{
- const next=cases[(cases.indexOf(p)+1)%cases.length]
  return `<article class="detail"><div class="intro"><div class="eyebrow"><a class="textlink" href="${href('work')}">${t('Work','프로젝트')}</a> &nbsp;/&nbsp; ${p.tags}</div><h1>${p.title}</h1><p>${p.summary}</p></div>
  <dl class="facts"><div><dt>${t('Organisation','참여 기관')}</dt><dd>${p.org}</dd></div><div><dt>${t('My role','담당 역할')}</dt><dd>${p.role}</dd></div><div><dt>${t('Timeline','프로젝트 기간')}</dt><dd>${p.time}</dd></div></dl>${p.id==='elevenlabs'?'':`<div class="result"><b>${t("Outcome","프로젝트 성과")}</b>${p.desc}</div>`}${p.id==='hazzys'?lfFilm(4)+lfImpact():p.id==='elevenlabs'?walkthrough():p.id==='capacity'?picture({id:'concert',image:asset('capacity-concert.webp'),alt:t('Capacity — a crowd under amber stage lights','Capacity — 주황빛 무대 조명 아래 공연을 즐기는 관객') }):picture(p)}
- ${p.sections.map(([label,title,...parts],i)=>`<section class="story"><h2>${label}</h2><div><h3>${title}</h3>${parts.map(v=>v.betaFilm?`<figure><video class="beta-film" src="media/creator-beta.mp4" width="2538" height="1388" autoplay muted loop playsinline controls aria-label="${v.betaFilm}"></video><figcaption>${v.betaFilm}</figcaption></figure>`:v.rows?`<dl class="lf-rows">${v.rows.map(([key,body])=>`<div><dt>${key}</dt><dd>${body}</dd></div>`).join('')}</dl>`:Array.isArray(v)?`<figure><img style="aspect-ratio:${ratios[v[0]]}" loading="lazy" src="${asset(v[0])}" alt="${v[1]}"><figcaption>${v[1]}</figcaption></figure>${p.id==='ealing'&&v[0]==='paper.avif'?`<video class="tablet-demo" width="1800" height="1200" muted playsinline controls preload="metadata" poster="media/ealing-tablet.jpg" src="media/ealing-tablet.mp4" aria-label="${t('Wellbeing prototype demonstration','웰빙 서비스 시제품 시연')}"></video>`:''}`:`<p>${v}</p>`).join('')}${p.id==='hazzys'&&i===3?lfFilm(i):''}</div></section>`).join('')}
+ ${p.sections.map(([label,title,...parts],i)=>`<section class="story"><h2>${label}</h2><div><h3>${title}</h3>${parts.map(v=>v.betaFilm?`<figure><video class="beta-film" src="media/creator-beta.mp4" width="2538" height="1388" autoplay muted loop playsinline controls aria-label="${v.betaFilm}"></video><figcaption>${v.betaFilm}</figcaption></figure>`:v.rows?`<dl class="lf-rows">${v.rows.map(([key,body])=>`<div><dt>${key}</dt><dd>${body}</dd></div>`).join('')}</dl>`:Array.isArray(v)?`<figure><img style="aspect-ratio:${ratios[v[0]]}" loading="lazy" src="${asset(v[0])}" alt="${v[1]}"><figcaption>${v[1]}</figcaption></figure>${p.id==='ealing'&&v[0]==='paper.avif'?`<video class="tablet-demo" width="1800" height="1200" muted playsinline controls preload="metadata" poster="media/ealing-tablet.jpg" src="media/ealing-tablet.mp4" aria-label="${t('Wellbeing prototype demonstration','웰빙 서비스 시제품 시연')}"></video>`:''}`:`<p>${v}</p>`).join('')}${p.id==='hazzys'&&i===3?lfFilm(i):''}</div></section>${p.id==='elevenlabs'&&i===2?kbTroubleshooting()+cxPlan():''}`).join('')}
  ${p.id==='hazzys'?lfQuotes():''}
- <a class="next" href="${href(next.id)}"><div><p class="eyebrow">${t('Next project','다음 프로젝트')}</p><h2>${next.title}</h2></div>${picture(next)}</a></article>`
+ ${otherProjects(p)}</article>`
 }
 const cv=(heading,items)=>`<section class="resume"><h2>${heading}</h2><div>${items.map(([name,role,summary])=>`<article><h3>${name}</h3><div class="tags">${role}</div><p>${summary}</p></article>`).join('')}</div></section>`
 const linkedInLink=()=>`<a class="linkedin" href="${linkedin}" target="_blank" rel="noopener noreferrer" aria-label="${t('Soo-hyun Kim on LinkedIn (opens in new tab)','김수현 LinkedIn 프로필 (새 탭)')}"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect width="24" height="24" rx="2" fill="#0A66C2"/><g fill="white"><circle cx="5.4" cy="5.5" r="2.05"/><path d="M3.64 9h3.5v11.4h-3.5zM9.4 9h3.4v1.56h.04c.47-.9 1.62-1.85 3.34-1.85 3.58 0 4.24 2.36 4.24 5.43v6.26h-3.54v-5.55c0-1.32-.02-3.03-1.84-3.03-1.85 0-2.13 1.44-2.13 2.93v5.65H9.4Z"/></g></svg>LinkedIn</a>`
@@ -444,7 +495,15 @@ function render(){
    else a.removeAttribute('aria-current')
  })
  tabletObserver?.disconnect()
+ kbObserver?.disconnect()
  main.innerHTML=project?detail(project):pages[active]()
+ main.querySelectorAll('.agent-cover-loop').forEach(video=>{
+   video.muted=true;
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     video.autoplay=true;
+     video.play().catch(()=>{});
+   }
+ })
  document.body.classList.toggle('editorial',!project)
  document.body.dataset.section=pageId
  document.querySelector('#social').innerHTML=linkedInLink()
@@ -460,6 +519,23 @@ function render(){
   open.onclick=()=>setExpanded(true)
   back.onclick=()=>setExpanded(false)
   lab.addEventListener('keydown',e=>{if(e.key==='Escape'&&lab.classList.contains('expanded'))setExpanded(false)})
+ }
+ const explore=main.querySelector('#explore')
+ if(explore)explore.onclick=()=>main.querySelector('#cases').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ const kbVideo=main.querySelector('.kb-compare-video')
+ if(kbVideo&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   kbVideo.muted=true
+   const start=()=>{kbVideo.play().catch(()=>{})}
+   if('IntersectionObserver' in window){
+     kbObserver=new IntersectionObserver(([entry],observer)=>{
+       if(entry.isIntersecting && entry.intersectionRatio>=0.45 && kbVideo.isConnected){
+         observer.disconnect()
+         start()
+       }
+     },{threshold:0.45})
+     kbObserver.observe(kbVideo)
+     kbVideo.addEventListener('play',()=>kbObserver?.disconnect(),{once:true})
+   }else start()
  }
  const demo=main.querySelector('.tablet-demo')
  if(demo){
