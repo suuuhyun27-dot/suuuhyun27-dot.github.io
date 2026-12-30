@@ -418,11 +418,11 @@ const kbTroubleshooting=()=>`<section class="story kb-story">
   </figure>
  </div>
  </section>`
-let tabletObserver,kbObserver,blueprintSize
+let kbObserver,blueprintSize
 const detail=p=>{
  return `<article class="detail"><div class="intro"><div class="eyebrow"><a class="textlink" href="${href('work')}">${t('Work','프로젝트')}</a> &nbsp;/&nbsp; ${p.tags}</div><h1>${p.title}</h1><p>${p.summary}</p></div>
- <dl class="facts"><div><dt>${t('Organisation','참여 기관')}</dt><dd>${p.org}</dd></div><div><dt>${t('My role','담당 역할')}</dt><dd>${p.role}</dd></div><div><dt>${t('Timeline','프로젝트 기간')}</dt><dd>${p.time}</dd></div></dl>${p.id==='elevenlabs'?'':`<div class="result"><b>${t("Outcome","프로젝트 성과")}</b>${p.desc}</div>`}${p.id==='hazzys'?lfFilm(4)+lfImpact():p.id==='elevenlabs'?walkthrough():p.id==='capacity'?picture({id:'concert',image:asset('capacity-concert.webp'),alt:t('Capacity — a crowd under amber stage lights','Capacity — 주황빛 무대 조명 아래 공연을 즐기는 관객') }):picture(p)}
- ${p.sections.map(([label,title,...parts],i)=>`<section class="story"><h2>${label}</h2><div><h3>${title}</h3>${parts.map(v=>v.betaFilm?`<figure><video class="beta-film" src="media/creator-beta.mp4" width="2538" height="1388" autoplay muted loop playsinline controls aria-label="${v.betaFilm}"></video><figcaption>${v.betaFilm}</figcaption></figure>`:v.rows?`<dl class="lf-rows">${v.rows.map(([key,body])=>`<div><dt>${key}</dt><dd>${body}</dd></div>`).join('')}</dl>`:Array.isArray(v)?`<figure><img style="aspect-ratio:${ratios[v[0]]}" loading="lazy" src="${asset(v[0])}" alt="${v[1]}"><figcaption>${v[1]}</figcaption></figure>${p.id==='ealing'&&v[0]==='paper.avif'?`<video class="tablet-demo" width="1800" height="1200" muted playsinline controls preload="metadata" poster="media/ealing-tablet.jpg" src="media/ealing-tablet.mp4" aria-label="${t('Wellbeing prototype demonstration','웰빙 서비스 시제품 시연')}"></video>`:''}`:`<p>${v}</p>`).join('')}${p.id==='hazzys'&&i===3?lfFilm(i):''}</div></section>${p.id==='elevenlabs'&&i===2?kbTroubleshooting()+cxPlan():''}`).join('')}
+ <dl class="facts"><div><dt>${t('Organisation','참여 기관')}</dt><dd>${p.org}</dd></div><div><dt>${t('My role','담당 역할')}</dt><dd>${p.role}</dd></div><div><dt>${t('Timeline','프로젝트 기간')}</dt><dd>${p.time}</dd></div></dl>${p.id==='elevenlabs'?'':`<div class="result"><b>${t("Outcome","프로젝트 성과")}</b>${p.desc}</div>`}${p.id==='hazzys'?lfFilm(4)+lfImpact():p.id==='elevenlabs'?walkthrough() :p.id==='ealing'?`<video style="display:block;width:100%;height:auto;border-radius:8px" width="1280" height="720" controls muted autoplay playsinline preload="metadata" poster="${p.image}" src="media/ealing-showreel.mp4" aria-label="${t('Ealing Council project showreel','일링 카운슬 프로젝트 쇼릴')}"></video>`:p.id==='capacity'?picture({id:'concert',image:asset('capacity-concert.webp'),alt:t('Capacity — a crowd under amber stage lights','Capacity — 주황빛 무대 조명 아래 공연을 즐기는 관객') }):picture(p)}
+ ${p.sections.map(([label,title,...parts],i)=>`<section class="story"><h2>${label}</h2><div><h3>${title}</h3>${parts.map(v=>v.betaFilm?`<figure><video class="beta-film" src="media/creator-beta.mp4" width="2538" height="1388" autoplay muted loop playsinline controls aria-label="${v.betaFilm}"></video><figcaption>${v.betaFilm}</figcaption></figure>`:v.rows?`<dl class="lf-rows">${v.rows.map(([key,body])=>`<div><dt>${key}</dt><dd>${body}</dd></div>`).join('')}</dl>`:Array.isArray(v)?`<figure><img style="aspect-ratio:${ratios[v[0]]}" loading="lazy" src="${asset(v[0])}" alt="${v[1]}"><figcaption>${v[1]}</figcaption></figure>`:`<p>${v}</p>`).join('')}${p.id==='hazzys'&&i===3?lfFilm(i):''}</div></section>${p.id==='elevenlabs'&&i===2?kbTroubleshooting()+cxPlan():''}`).join('')}
  ${p.id==='hazzys'?lfQuotes():''}
  ${otherProjects(p)}</article>`
 }
@@ -494,7 +494,6 @@ function render(){
    if(a.dataset.lang===language)a.setAttribute('aria-current','true')
    else a.removeAttribute('aria-current')
  })
- tabletObserver?.disconnect()
  kbObserver?.disconnect()
  blueprintSize?.disconnect()
  main.querySelector(".bp-light[open]")?.close()
@@ -569,21 +568,7 @@ function render(){
      kbVideo.addEventListener('play',()=>kbObserver?.disconnect(),{once:true})
    }else start()
  }
- const demo=main.querySelector('.tablet-demo')
- if(demo){
-   demo.muted=true
-   const start=()=>{demo.play().catch(()=>{})}
-   if('IntersectionObserver' in window){
-     tabletObserver=new IntersectionObserver(([entry],observer)=>{
-       if(entry.isIntersecting && entry.intersectionRatio>=0.25 && demo.isConnected){
-         observer.disconnect()
-         start()
-       }
-     },{threshold:0.25})
-     demo.addEventListener('play',()=>tabletObserver.disconnect(),{once:true})
-     tabletObserver.observe(demo)
-   }else start()
- }
+
  main.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{
    view=button.dataset.mode
    document.querySelector('#cases').className=view
