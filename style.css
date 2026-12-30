@@ -535,7 +535,7 @@ html:has(.clo-lab.expanded){overflow:hidden}
 .kb-story{row-gap:0}
 .kb-story .kb-evidence{grid-column:1/-1;min-width:0;margin-top:clamp(32px,4vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1895fr);gap:22px clamp(16px,2vw,32px);align-items:start}
 .kb-story .kb-comparison-copy{grid-column:1/-1}
-.kb-story .kb-comparison-copy h3{margin:0}
+.kb-story .kb-comparison-copy h3{margin:0;font-weight:400}
 .kb-story .kb-evidence figure{min-width:0;max-width:none;margin:0}
 .kb-workflow a{display:block;cursor:zoom-in}
 .kb-story .kb-workflow img,.kb-story .kb-compare-video{display:block;width:100%;height:auto;border-radius:10px}
@@ -568,7 +568,8 @@ html:has(.clo-lab.expanded){overflow:hidden}
 .bp-2 .bp-node:not(:last-child):after{left:calc(100% + var(--gap) - 12px);top:calc(50% - 4px);transform:rotate(45deg)}
 @media(max-width:900px){.cx-map,.cx-measure{margin-top:34px}.bp-row b{position:sticky;left:0;background:#fff;z-index:2;padding-right:8px;align-self:stretch;display:flex;justify-content:flex-end;align-items:center}}
 .cx-plan .cx-map{grid-column:2;position:relative}
-.cx-plan .cx-map>h3{font-size:clamp(18px,1.35vw,22px);line-height:1.35;margin-bottom:12px;letter-spacing:-.025em}
+.kb-story .kb-comparison-copy h3,.cx-plan .cx-map>h3{font-size:clamp(18px,1.35vw,22px);line-height:1.35;letter-spacing:-.025em}
+.cx-plan .cx-map>h3{margin-bottom:12px}
 .cx-map .cx-scroll{position:relative;padding:0;overflow:hidden;cursor:zoom-in}
 .cx-map .blueprint{transform-origin:top left;padding-block:10px;--gap:26px}
 .cx-map .cx-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
