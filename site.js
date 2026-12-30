@@ -409,16 +409,16 @@ const kbTroubleshooting=()=>`<section class="story kb-story">
  <div class="kb-evidence">
   <div class="kb-comparison-copy"><h3>${t('Testing an alternative when a client’s existing assets can’t be used directly','고객의 기존 에셋으로 바로 사용하지 못하는 경우 대체 적용 방식 테스트')}</h3></div>
   <figure class="kb-workflow">
-   <img loading="lazy" src="img/elevenlabs-kb-workflow.webp" width="1712" height="1462" alt="${t('Screenshot of blocked URL ingestion and a proposed workflow for official documentation, Zendesk API, Python processing, and ElevenLabs Knowledge Base','URL 등록 차단 화면과 공식 문서, Zendesk API, Python 전처리, ElevenLabs 지식 베이스의 확장 워크플로우')}">
+   <a href="img/elevenlabs-kb-workflow.webp" target="_blank" rel="noopener" aria-label="${t('Open full-size workflow in a new tab','워크플로우 원본을 새 탭에서 열기')}"><img loading="lazy" src="img/elevenlabs-kb-workflow.webp" width="1712" height="1462" alt="${t('Screenshot of blocked URL ingestion and a proposed workflow for official documentation, Zendesk API, Python processing, and ElevenLabs Knowledge Base','URL 등록 차단 화면과 공식 문서, Zendesk API, Python 전처리, ElevenLabs 지식 베이스의 확장 워크플로우')}"></a>
    <figcaption>${t('If URL import fails, the Zendesk API could retrieve documents once access is authorised. For this prototype, I converted locally saved HTML files to Markdown (.md).','URL 등록 오류 시 문서 수집 권한을 확보한 후 Zendesk API를 활용하는 확장안 예시입니다. 이번 프로토타입에서는 로컬에 저장한 HTML 파일을 Markdown(.md)으로 변환해 사용했습니다.')}</figcaption>
   </figure>
-  <div class="kb-comparison-copy"><p>${t('After updating the Knowledge Base, I asked the same question again, “Where can I find the Fray tool?” I confirmed that the agent’s directions matched the official manual.','Knowledge Base 업데이트 후 “Where can I find the Fray tool?”이라는 동일한 질문을 다시 던져, 에이전트가 매뉴얼대로 정확히 안내하는 것을 확인했습니다.')}</p></div>
   <figure class="kb-comparison">
    <video class="kb-compare-video" width="1560" height="1120" src="media/elevenlabs-kb-before-after.mp4?v=2" poster="img/elevenlabs-kb-comparison.webp?v=2" controls muted playsinline preload="metadata" aria-label="${t('Recorded agent test before and after updating the knowledge base, played sequentially','Knowledge Base 업데이트 전후의 실제 테스트 영상, Before 다음 After 순차 재생')}"></video>
+  <figcaption>${t('After updating the Knowledge Base, I asked the same question again, “Where can I find the Fray tool?” I confirmed that the agent’s directions matched the official manual.','Knowledge Base 업데이트 후 “Where can I find the Fray tool?”이라는 동일한 질문을 다시 던져, 에이전트가 매뉴얼대로 정확히 안내하는 것을 확인했습니다.')}</figcaption>
   </figure>
  </div>
  </section>`
-let tabletObserver,kbObserver
+let tabletObserver,kbObserver,blueprintSize
 const detail=p=>{
  return `<article class="detail"><div class="intro"><div class="eyebrow"><a class="textlink" href="${href('work')}">${t('Work','프로젝트')}</a> &nbsp;/&nbsp; ${p.tags}</div><h1>${p.title}</h1><p>${p.summary}</p></div>
  <dl class="facts"><div><dt>${t('Organisation','참여 기관')}</dt><dd>${p.org}</dd></div><div><dt>${t('My role','담당 역할')}</dt><dd>${p.role}</dd></div><div><dt>${t('Timeline','프로젝트 기간')}</dt><dd>${p.time}</dd></div></dl>${p.id==='elevenlabs'?'':`<div class="result"><b>${t("Outcome","프로젝트 성과")}</b>${p.desc}</div>`}${p.id==='hazzys'?lfFilm(4)+lfImpact():p.id==='elevenlabs'?walkthrough():p.id==='capacity'?picture({id:'concert',image:asset('capacity-concert.webp'),alt:t('Capacity — a crowd under amber stage lights','Capacity — 주황빛 무대 조명 아래 공연을 즐기는 관객') }):picture(p)}
@@ -496,6 +496,8 @@ function render(){
  })
  tabletObserver?.disconnect()
  kbObserver?.disconnect()
+ blueprintSize?.disconnect()
+ main.querySelector(".bp-light[open]")?.close()
  main.innerHTML=project?detail(project):pages[active]()
  main.querySelectorAll('.agent-cover-loop').forEach(video=>{
    video.muted=true;
@@ -522,6 +524,36 @@ function render(){
  }
  const explore=main.querySelector('#explore')
  if(explore)explore.onclick=()=>main.querySelector('#cases').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ const preview=main.querySelector('.cx-map .cx-scroll')
+ if(preview){
+   const diagram=preview.firstElementChild
+   const title=preview.previousElementSibling.textContent
+   preview.setAttribute('role','button')
+   preview.setAttribute('aria-haspopup','dialog')
+   preview.setAttribute('aria-label',t('Enlarge ','확대 보기 · ')+title)
+   const modal=document.createElement('dialog')
+   modal.className='bp-light'
+   modal.setAttribute('aria-label',title)
+   modal.innerHTML=`<div class="bp-head"><strong>${title}</strong><button type="button" autofocus aria-label="${t('Close','닫기')}">×</button></div><div class="bp-view" tabindex="0"></div>`
+   modal.lastElementChild.append(diagram.cloneNode(true))
+   preview.after(modal)
+   modal.querySelector('button').onclick=()=>modal.close()
+   modal.onclick=e=>{if(e.target===modal)modal.close()}
+   preview.onclick=()=>modal.showModal()
+   preview.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();modal.showModal()}}
+   const fit=()=>{
+     const w=preview.clientWidth
+     if(!w)return
+     diagram.style.width=Math.max(w,1040)+'px'
+     const scale=w/diagram.offsetWidth
+     diagram.style.transform='scale('+scale+')'
+     preview.style.height=Math.ceil(diagram.offsetHeight*scale)+'px'
+   }
+   blueprintSize=new ResizeObserver(fit)
+   blueprintSize.observe(preview)
+   blueprintSize.observe(diagram)
+   fit()
+ }
  const kbVideo=main.querySelector('.kb-compare-video')
  if(kbVideo&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    kbVideo.muted=true
