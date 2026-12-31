@@ -534,8 +534,7 @@ function render(){
  document.querySelector('.skip').textContent=t('Skip to content','본문 바로가기')
  document.querySelector('nav').setAttribute('aria-label',t('Portfolio','포트폴리오'))
  document.querySelector('.language').setAttribute('aria-label',t('Language','언어 선택'))
- document.querySelector('footer span').textContent='© 2026 '+name
- document.querySelector('#top').textContent=t('Back to top','맨 위로')
+ document.querySelector('footer span').textContent='© 2027 '+name
  document.querySelectorAll('nav a[data-page]').forEach(a=>{
    const key=a.dataset.page
    a.href=href(key)
@@ -633,7 +632,6 @@ function render(){
 main.addEventListener('error',e=>{
  if(e.target.matches('figure img'))e.target.closest('figure').hidden=true
 },true)
-document.querySelector('#top').onclick=()=>{window.scrollTo(0,0);document.querySelector('.brand').focus()}
 document.querySelector('.skip').onclick=e=>{e.preventDefault();main.focus()}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);main.focus({preventScroll:true})})
 render()
