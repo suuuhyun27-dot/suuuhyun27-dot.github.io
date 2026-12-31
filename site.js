@@ -457,6 +457,59 @@ function getRoute(){
  return {id:match?.[2]?.toLowerCase()||'work',language:['ko','kr'].includes(code)?'ko':'en',explicit:!!match?.[1]}
 }
 const href=(id,code=language)=>'#'+code+'/'+id
+function portfolioStats(path,kr){
+ if(location.hostname!=='suuuhyun27-dot.github.io')return
+ const id='G-JRKEYZR52D',key='portfolio-analytics',state=portfolioStats
+ state.path=path
+ if(!state.panel){
+   try{state.choice=localStorage.getItem(key)}catch{}
+   const panel=state.panel=document.createElement('aside')
+   panel.style.cssText='position:fixed;bottom:16px;right:16px;width:min(380px,calc(100% - 32px));box-sizing:border-box;background:white;color:#15171b;border:1px solid #ddd;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0001;z-index:9999;font:15px/1.45 system-ui'
+   panel.innerHTML='<div></div><button type="button"></button><button type="button"></button>'
+   document.body.append(panel)
+   const settings=state.settings=document.createElement('button')
+   settings.style.cssText='display:block;margin:0 auto 18px;font:13px system-ui;color:#555;background:none;border:none;cursor:pointer;text-decoration:underline'
+   document.querySelector('footer').after(settings)
+   settings.onclick=()=>{panel.hidden=false;panel.children[1].focus()}
+   Array.from(panel.querySelectorAll('button')).forEach((b,i)=>{
+     b.style.cssText='margin:12px 10px 0 0;padding:6px 14px;background:#fff;border:1px solid #225ecc;border-radius:6px;color:#225ecc;cursor:pointer;font:inherit'
+     b.onclick=()=>{
+       state.choice=i?'no':'yes'
+       try{localStorage.setItem(key,state.choice)}catch{}
+       panel.hidden=true
+       if(i){
+         window['ga-disable-'+id]=true
+         if(state.started){
+           for(const name of ['_ga','_ga_JRKEYZR52D'])document.cookie=name+'=;Max-Age=0;Path=/'
+           location.reload()
+         }
+       }else portfolioStats(state.path,language==='ko')
+     }
+   })
+   panel.hidden=!!state.choice
+ }
+ state.settings.textContent=kr?'통계 쿠키 설정':'Analytics cookies'
+ state.panel.children[0].textContent=kr?'방문자 수와 프로젝트별 조회수를 파악하기 위해 Google Analytics 쿠키를 사용해도 될까요?':'May I use Google Analytics cookies to count visitors and see which projects they view?'
+ state.panel.children[1].textContent=kr?'허용':'Allow'
+ state.panel.children[2].textContent=kr?'거절':'Decline'
+ if(state.choice!=='yes'||state.last===path)return
+ window['ga-disable-'+id]=false
+ window.dataLayer=window.dataLayer||[]
+ function tag(){window.dataLayer.push(arguments)}
+ if(!state.started){
+   state.started=true
+   tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
+   tag('js',new Date())
+   tag('config',id,{send_page_view:false,cookie_domain:'none',allow_google_signals:false,allow_ad_personalization_signals:false})
+   const script=document.createElement('script')
+   script.async=true
+   script.src='https://www.googletagmanager.com/gtag/js?id='+id
+   document.head.append(script)
+ }
+ const url=location.origin+path
+ tag('event','page_view',{page_location:url,page_title:document.title,page_referrer:state.last?location.origin+state.last:document.referrer.split(/[?#]/)[0]})
+ state.last=path
+}
 function render(){
  if(box.open)box.close()
  const route=getRoute()
@@ -474,6 +527,7 @@ function render(){
  const name=t('Soo-hyun Kim','김수현')
  document.documentElement.lang=kr?'ko':'en-GB'
  document.title=(project?.title||titles[active])+' — '+name
+ portfolioStats('/'+language+'/'+pageId,kr)
  document.querySelector('meta[name="description"]').content=project?.summary||t('Soo-hyun Kim’s work in enterprise software adoption, project delivery and service design.','디지털 전환, 플랫폼 개발, 서비스 디자인 프로젝트를 이끈 김수현의 포트폴리오입니다.')
  document.querySelector('.brand span').textContent=name
  document.querySelector('.brand').href=href('work')
