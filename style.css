@@ -380,7 +380,7 @@ b,strong,th{font-weight:600}
 
 body.editorial{--paper:#fff;--rule:1px solid var(--line);min-height:100vh;background:var(--paper);color:#161616}
 .editor-intro{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:clamp(570px,75svh,960px);padding:clamp(90px,12vh,210px) 0 3.5vw}
-.studio{width:clamp(116px,12.5vw,220px);aspect-ratio:3/4;position:relative;overflow:hidden;filter:grayscale(1) contrast(1.12);margin-bottom:2.1vw}
+.studio{width:clamp(116px,12.5vw,220px);aspect-ratio:3/4;position:relative;overflow:hidden;filter:contrast(1.12);margin-bottom:2.1vw}
 .editorial .editor-intro :is(h1,p){font:400 22px/1.28 var(--latin);letter-spacing:-.038em;max-width:43em;margin:0;text-wrap:pretty}
 html:lang(ko) .editorial .editor-intro :is(h1,p){font-family:Pretendard,sans-serif;line-height:1.43}
 .editorial .editor-intro p{margin-top:.48em}
