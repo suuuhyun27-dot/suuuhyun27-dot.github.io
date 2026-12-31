@@ -240,12 +240,12 @@ const workTags={
  capacity:['AI-driven Management Platform','Startup Business Strategy']
 }
 const orderedProjects=()=>[...cases].sort((a,b)=>['elevenlabs','hazzys','capacity','creator','ealing'].indexOf(a.id)-['elevenlabs','hazzys','capacity','creator','ealing'].indexOf(b.id))
-const otherProjects=p=>`<section class="other-projects" aria-labelledby="other-projects-heading"><h2 id="other-projects-heading">${t('Other projects','다른 프로젝트')}</h2><div class="other-projects-grid">${orderedProjects().filter(q=>q.id!==p.id).map(q=>`<a class="related-project" href="${href(q.id)}">${picture(q)}<div class="work-info"><div class="work-tags">${(workTags[q.id]||[]).join(', ')}</div><h3>${q.title}${q.id==='ealing' ? ' x Ealing Council' : ''}</h3></div></a>`).join('')}</div></section>`
+const otherProjects=p=>`<section class="other-projects" aria-labelledby="other-projects-heading"><h2 id="other-projects-heading">${t('Other projects','다른 프로젝트')}</h2><div class="other-projects-grid">${orderedProjects().filter(q=>q.id!==p.id).map(q=>`<a class="related-project" href="${href(q.id)}">${picture(q)}<div class="work-info"><h3>${q.title}${q.id==='ealing' ? ' x Ealing Council' : ''}</h3><div class="work-tags">${(workTags[q.id]||[]).join(', ')}</div></div></a>`).join('')}</div></section>`
 const home=()=>`<section class="editor-intro">
 <div class="studio"><img src="img/soo-hyun.webp" alt="${t('Soo-hyun Kim at the 2026 Service Design MA show','2026 서비스 디자인 석사 전시 현장의 김수현')}"></div>
 <h1>${t('I’m Soo-hyun Kim, a project manager and service designer.<br>I help teams bring new technology into their everyday work.','프로젝트 매니저이자 서비스 디자이너인 김수현입니다.<br>팀이 새로운 기술을 일상 업무에 활용할 수 있도록 돕습니다.')}</h1>
 <button id="explore">${t('Explore selected projects','주요 프로젝트 보기')} &nbsp;↓</button></section>
-<section class="editor-grid" id="cases" aria-label="${t('Selected projects','주요 프로젝트')}">${orderedProjects().map(p=>`<a class="editor-card" href="${href(p.id)}">${picture(p)}<div class="work-info"><div class="work-tags">${(workTags[p.id]||[]).join(', ')}</div><h2>${p.title}${p.id==='ealing' ? ' x Ealing Council' : ''}</h2></div></a>`).join('')}</section>`
+<section class="editor-grid" id="cases" aria-label="${t('Selected projects','주요 프로젝트')}">${orderedProjects().map(p=>`<a class="editor-card" href="${href(p.id)}">${picture(p)}<div class="work-info"><h2>${p.title}${p.id==='ealing' ? ' x Ealing Council' : ''}</h2><div class="work-tags">${(workTags[p.id]||[]).join(', ')}</div></div></a>`).join('')}</section>`
 const collections = [
  [
   ['img/hood.png','BTheHood group portrait','BTheHood 단체 이미지'],
